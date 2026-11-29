@@ -16,7 +16,7 @@ const page = (title, description, active, body, theme='') => `<!doctype html><ht
 const featureNotes = {
   factory: '실제 공장을 재현한 화면에서 작업의 이동을 재생하고 설비별 부하와 대기를 확인합니다.',
   prf: '보유 기술과 개발 조건을 정리한 뒤 연구개발 후보와 검증할 항목을 확인합니다.',
-  wgf: '생산계획 비교를 지시하면 Excel 비교표와 Word 보고서가 만들어집니다. 별도 검토에서 발견된 불일치를 수정하고 Word 보고서를 다시 검토합니다.',
+  wgf: '생산계획 비교를 지시하면 Excel 비교표와 Word 보고서가 만들어집니다. 검토 중 원천 자료와 다른 내용이 발견되면 보고서를 수정하고 다시 확인합니다.',
 };
 const featureMedia = product => {
   const path = product.id === 'wgf' ? '/recordings/wgf-report-demo-v2' : '/recordings/'+product.id+'-function-review';
@@ -46,8 +46,8 @@ const renderProductRows = products => products.map(product=>`<a class="product-r
 const productRows = renderProductRows(siteProducts);
 const fieldExamples = [
   ['수익성','매출만으로는 제품과 고객이 이익에 얼마나 기여하는지 판단하기 어렵습니다.','제품·고객별 매출과 원가를 연결해 손익을 분석하고, 가격·판매 구성 개선의 우선순위를 정합니다.','제품·고객별 손익 분석'],
-  ['비용','비용 총액만으로는 물량 증가의 영향과 공정 비효율의 영향을 구분하기 어렵습니다.','작업공수와 설비 가동시간을 공정별로 분석해, 원가를 높이는 요인과 개선 대상 공정을 파악합니다.','공정별 원가 동인 분석'],
-  ['재고','총재고만 보면 장기재고와 공급 부족 위험이 상쇄되어 보일 수 있습니다.','품목별 수요·가용재고·입고 예정량을 대조해 적정성을 판단하고, 보충과 장기재고 소진의 우선순위를 정합니다.','재고 적정성 및 공급 부족 분석'],
+  ['비용','비용 총액만으로는 물량 증가의 영향과 공정 비효율의 영향을 구분하기 어렵습니다.','작업공수와 설비 가동시간을 공정별로 분석해, 원가를 높이는 요인과 개선 대상 공정을 파악합니다.','공정별 원가 요인 분석'],
+  ['재고','총재고만 보면 일부 품목의 장기재고와 다른 품목의 공급 부족을 놓칠 수 있습니다.','품목별 수요·가용재고·입고 예정량을 대조해 적정성을 판단하고, 보충과 장기재고 소진의 우선순위를 정합니다.','재고 적정성 및 공급 부족 분석'],
   ['생산','월간 계획을 변경해도 주간 편성과 일별 작업 배정이 어떻게 달라지는지 한눈에 알기 어렵습니다.','월간 계획, 주간 편성, 일별 작업 배정, 생산실적을 연결해 계획 대비 차이와 조정이 필요한 작업을 확인합니다.','생산계획 대비 실적 관리'],
   ['인력','전체 인원만으로는 공정별 인력 부족과 교대조 간 업무 편차를 설명하기 어렵습니다.','공정·교대조별 필요 공수와 가용 인력을 비교해, 인력 재배치가 필요한 작업을 파악합니다.','공정별 인력 소요 분석'],
   ['생산능력(CAPA)','생산 목표를 높이기 전에 어느 설비와 공정이 전체 생산량을 제한하는지 확인해야 합니다.','설비 가동시간과 인력 투입 조건을 달리해 생산 가능량을 산정하고, 병목 해소 방안을 비교합니다.','생산능력 산정 및 병목 분석'],
@@ -68,7 +68,7 @@ const home = `<section class="home-hero container">
  <div class="hero-copy"><span class="eyebrow"><i class="status-dot"></i>업무 개선을 위한 컨설팅과 소프트웨어</span><h1>현장에서 문제를 찾고,<br>해결까지 함께합니다.</h1><p class="hero-description">고객의 업무를 분석하고 개선 방안을 설계합니다. 필요한 소프트웨어를 개발해 실제 업무에 적용합니다.</p><div class="hero-actions"><a class="button button-dark" href="/consulting.html">상담 문의 ${arrow}</a><a class="text-link" href="/manufacturing-case.html">제조 현장 사례 보기 ${arrow}</a></div></div>
  <div class="hero-visual featured-demo"><div class="preview-caption"><span>대표 시연</span><span>공장 디지털 트윈</span></div>${preview(heroFactory)}<p class="preview-footnote"><span class="tiny-line"></span>가상 공장에 생산계획을 적용해 설비별 부하와 대기를 비교합니다.</p></div>
  </section>${fieldCaseHome}
- <section class="product-index container" id="products"><div class="section-heading"><div><span class="eyebrow">INSIGHTRIX PRODUCTS</span><h2>인사이트릭스 제품</h2></div><p>회계·감사, 제조 운영, 특허 연구, AI 업무 수행을 지원하는 여섯 제품입니다.</p></div><div class="product-rows">${productRows}</div><div class="hero-actions"><a class="text-link" href="/contact.html">제품 파일럿 참여 문의 ${arrow}</a></div></section>
+ <section class="product-index container" id="products"><div class="section-heading"><div><span class="eyebrow">INSIGHTRIX PRODUCTS</span><h2>인사이트릭스 제품</h2></div><p>복잡한 업무를 정리하고, 필요한 일을 더 쉽게 처리할 수 있도록 돕는 여섯 제품입니다.</p></div><div class="product-rows">${productRows}</div><div class="hero-actions"><a class="text-link" href="/contact.html">제품 파일럿 참여 문의 ${arrow}</a></div></section>
  <section class="principles-section"><div class="container principles-layout"><div><span class="eyebrow">OUR APPROACH</span><h2>결과의 근거를<br>확인할 수 있게 합니다.</h2><p>현업 담당자가 어떤 자료와 판단 기준으로 결과가 만들어졌는지 확인할 수 있도록 설계합니다.</p></div><dl class="principles-list"><div><dt><span>01</span>현장 진단</dt><dd>업무 흐름과 원천 자료를 살펴 지연이나 집계 차이가 발생하는 지점을 찾습니다.</dd></div><div><dt><span>02</span>프로세스 개선과 맞춤 개발</dt><dd>역할과 운영 기준을 정리하고, 필요한 소프트웨어를 고객사의 업무 환경에 맞게 적용합니다.</dd></div><div><dt><span>03</span>현장 적용과 인계</dt><dd>담당자와 적용 결과를 확인하고, 현업이 운영을 이어갈 수 있도록 기준과 사용법을 정리합니다.</dd></div></dl></div></section>`;
 fs.writeFileSync('index.html',page('경영 컨설팅·맞춤형 소프트웨어 개발','고객의 업무를 분석하고 개선 방안을 설계합니다. 필요한 소프트웨어를 개발해 실제 업무에 적용합니다.','/',home));
 
@@ -89,7 +89,7 @@ for(const product of siteProducts){
  const body=`<section class="product-hero container" style="--accent:${product.accent};--tint:${product.tint}"><div class="product-hero-copy"><span class="eyebrow">${product.number} / ${product.category}</span><p class="product-wordmark">${product.name}</p><h1>${product.heading.replace('\n','<br>')}</h1><p class="hero-description">${product.summary}</p><div class="hero-actions"><a class="button button-accent" href="#demo">시연 보기 ${arrow}</a><a class="text-link" href="/consulting.html">도입 상담 ${arrow}</a></div><p class="development-copy">${developmentNotice}</p></div><div class="product-art">${diagram(product)}</div></section><section class="container process-section"><div class="process-strip">${product.steps.map((step,i)=>`<div><span>0${i+1}</span><h2>${step[0]}</h2><p>${step[1]}</p></div>`).join('')}</div></section><section class="container demo-section product-demo-section" id="demo"><div class="section-heading"><div><span class="eyebrow" style="color:${product.accent}">INSIDE ${product.name.toUpperCase()}</span><h2>${product.demoStory ? "주요 기능을 확인하세요." : "프로그램 사용 모습을 살펴보세요."}</h2></div><p>${product.id === 'operations' ? '아래 영상에서 생산운영·SCM·수익성의 세부 조회 화면을 살펴보세요.' : product.demoStory ? featureNotes[product.id] : '아래 영상에서 주요 메뉴를 둘러보세요.'}</p></div>${recording(product)}<div class="product-note"><strong>고객사 업무에 맞춰 적용합니다.</strong><p>기존 제품을 바탕으로 고객사의 업무 방식에 맞춰 적용하고, 필요한 기능은 협의해 추가 개발합니다.</p></div><div class="hero-actions"><a class="text-link" href="/contact.html?product=${product.slug}">이 제품의 파일럿 참여 문의 ${arrow}</a></div></section>`;
  fs.writeFileSync(product.slug+'.html',page(product.name+' · '+product.category,product.summary,'/'+product.slug+'.html',body,'product-page'));
 }
-const contact=`<section class="container contact-layout"><div class="contact-intro"><span class="eyebrow">LET’S START WITH YOUR WORK</span><h1>어떤 업무를<br>바꾸고 싶으신가요.</h1><p>기존 제품이 귀사의 업무에 어떻게 맞는지 파일럿에서 확인해 보세요.</p><div class="contact-note"><span class="note-status"><i class="status-dot"></i>고객사 맞춤 적용</span><h2>파일럿 참여 기업을<br>모집합니다.</h2><p>관심 제품과 현재 업무 방식, 기존 시스템을 확인한 뒤 적용 범위와 참여 기간·비용을 함께 정합니다.</p><div class="contact-products">${siteProducts.map(p=>`<span><i style="background:${p.accent}"></i>${p.name}</span>`).join('')}</div></div></div><div class="contact-form-wrap"><div class="form-heading"><h2>파일럿 참여 문의</h2><span>* 필수 항목</span></div><form action="https://formspree.io/f/xaqnrpnn" method="POST" class="contact-form"><div class="form-grid"><div class="field"><label for="request-name">성함 <span>*</span></label><input id="request-name" type="text" name="name" autocomplete="name" required placeholder="성함을 입력해 주세요"></div><div class="field"><label for="request-email">이메일 <span>*</span></label><input id="request-email" type="email" name="email" autocomplete="email" required placeholder="name@company.com"></div></div><div class="field"><label for="request-company">소속 회사 / 기관</label><input id="request-company" type="text" name="company" autocomplete="organization" placeholder="소속을 입력해 주세요 (선택)"></div><div class="field"><label for="request-message">파일럿에서 검토하고 싶은 업무 <span>*</span></label><textarea id="request-message" name="message" rows="6" required placeholder="파일럿에서 함께 검토하고 싶은 업무와 필요한 기능을 알려 주세요."></textarea></div><p class="form-notice">${developmentNotice}</p><button class="button button-dark form-submit" type="submit">파일럿 참여 문의 보내기 ${arrow}</button></form></div></section>`;
+const contact=`<section class="container contact-layout"><div class="contact-intro"><span class="eyebrow">LET’S START WITH YOUR WORK</span><h1>어떤 업무를<br>개선하고 싶으신가요?</h1><p>관심 있는 제품을 실제 업무에 적용해 보고, 필요한 기능과 도입 범위를 함께 검토합니다.</p><div class="contact-note"><span class="note-status"><i class="status-dot"></i>고객사 맞춤 적용</span><h2>파일럿 참여 기업을<br>모집합니다.</h2><p>관심 제품과 현재 업무 방식, 기존 시스템을 확인한 뒤 적용 범위와 참여 기간·비용을 함께 정합니다.</p><div class="contact-products">${siteProducts.map(p=>`<span><i style="background:${p.accent}"></i>${p.name}</span>`).join('')}</div></div></div><div class="contact-form-wrap"><div class="form-heading"><h2>파일럿 참여 문의</h2><span>* 필수 항목</span></div><form action="https://formspree.io/f/xaqnrpnn" method="POST" class="contact-form"><div class="form-grid"><div class="field"><label for="request-name">성함 <span>*</span></label><input id="request-name" type="text" name="name" autocomplete="name" required placeholder="성함을 입력해 주세요"></div><div class="field"><label for="request-email">이메일 <span>*</span></label><input id="request-email" type="email" name="email" autocomplete="email" required placeholder="name@company.com"></div></div><div class="field"><label for="request-company">소속 회사 / 기관</label><input id="request-company" type="text" name="company" autocomplete="organization" placeholder="소속을 입력해 주세요 (선택)"></div><div class="field"><label for="request-message">파일럿에서 검토하고 싶은 업무 <span>*</span></label><textarea id="request-message" name="message" rows="6" required placeholder="파일럿에서 함께 검토하고 싶은 업무와 필요한 기능을 알려 주세요."></textarea></div><p class="form-notice">${developmentNotice}</p><button class="button button-dark form-submit" type="submit">파일럿 참여 문의 보내기 ${arrow}</button></form></div></section>`;
 const productInterest = '<div class="field"><label for="request-product">관심 제품</label><select id="request-product" name="product"><option value="">제품 미정</option>'+siteProducts.map(p=>'<option value="'+p.name+'" data-product-slug="'+p.slug+'">'+p.name+'</option>').join('')+'</select></div>';
 const pilotContact = contact.replace('<div class="field"><label for="request-message">',productInterest+'<div class="field"><label for="request-message">');
 fs.writeFileSync('contact.html',page('파일럿 참여 문의','Insightrix 제품의 고객사 맞춤 적용과 파일럿 참여에 대해 문의해 주세요.','/contact.html',pilotContact));
@@ -97,15 +97,15 @@ const company = `
 <section class="container company-hero">
   <span class="eyebrow">ABOUT INSIGHTRIX</span>
   <h1>고객의 현장에서<br>문제를 함께 해결합니다.</h1>
-  <p>Insightrix는 현장에 들어가 일하는 경영혁신 파트너입니다. 전문 컨설턴트가 고객사에 상주하며 현업과 함께 문제의 원인을 찾습니다. 일하는 방식을 개선하고, 기존 시스템만으로 해결하기 어려운 문제는 필요한 소프트웨어를 만들어 현장에 적용합니다.</p>
+  <p>Insightrix는 고객의 업무 개선을 함께하는 파트너입니다. 컨설턴트가 담당자와 함께 업무를 살펴보고 문제의 원인을 찾습니다. 일하는 방식을 개선하고, 기존 시스템만으로 해결하기 어려운 문제는 필요한 소프트웨어를 만들어 현장에 적용합니다.</p>
 </section>
 <section class="principles-section" id="field-services">
   <div class="container principles-layout">
-    <div><span class="eyebrow">HOW WE WORK</span><h2>권고로 끝내지 않고,<br>현장에서 적용합니다.</h2></div>
+    <div><span class="eyebrow">HOW WE WORK</span><h2>개선 방안을<br>실제 업무에 적용합니다.</h2></div>
     <dl class="principles-list">
-      <div><dt><span>01</span>업무가 실제로 돌아가는 방식을 봅니다</dt><dd>담당자와 함께 자료가 만들어지고 의사결정에 쓰이는 과정을 따라갑니다. 어느 단계에서 일이 막히고, 같은 숫자가 다르게 집계되는지 확인합니다.</dd></div>
+      <div><dt><span>01</span>실제 업무가 진행되는 과정을 살펴봅니다</dt><dd>담당자와 함께 자료가 만들어지고 의사결정에 쓰이는 과정을 따라갑니다. 어느 단계에서 일이 막히고, 같은 숫자가 다르게 집계되는지 확인합니다.</dd></div>
       <div><dt><span>02</span>문제에 맞는 해법을 만듭니다</dt><dd>역할이나 판단 기준이 모호하다면 업무 흐름부터 정리합니다. 수작업이 반복되면 집계를 자동화하고, 필요한 정보가 흩어져 있다면 여러 시스템의 데이터를 연결합니다.</dd></div>
-      <div><dt><span>03</span>현업이 계속 쓸 수 있게 합니다</dt><dd>바꾼 업무 방식과 새 프로그램을 현장에 적용하고 담당자와 함께 결과를 확인합니다. 사용 과정에서 발견한 문제를 고치고, 운영 기준과 사용법을 정리해 넘깁니다.</dd></div>
+      <div><dt><span>03</span>현업이 계속 쓸 수 있게 합니다</dt><dd>바꾼 업무 방식과 새 프로그램을 현장에 적용하고 담당자와 함께 결과를 확인합니다. 사용 과정에서 발견한 문제를 고치고, 운영 기준과 사용법을 정리해 담당자에게 전달합니다.</dd></div>
     </dl>
   </div>
 </section>
@@ -121,15 +121,15 @@ const company = `
   <div class="section-heading"><div><span class="eyebrow">OUR PRODUCTS</span><h2>업무에 맞는 제품을 만듭니다.</h2></div><p>회계·감사부터 제조 운영, 특허 연구, AI 업무 수행까지. 여섯 제품을 살펴보고 필요한 기능을 찾아보세요.</p></div>
   <a class="text-link" href="/#products">제품 전체 보기 ${arrow}</a>
 </section>`;
-fs.writeFileSync('company.html',page('현장 상주형 경영혁신 컨설팅','고객사에 상주한 전문 컨설턴트가 현업과 함께 문제를 찾아 프로세스를 개선하고 필요한 소프트웨어를 개발합니다.','/company.html',company));
+fs.writeFileSync('company.html',page('경영 컨설팅과 소프트웨어 개발','고객의 업무를 분석하고 개선 방안을 설계합니다. 필요한 소프트웨어를 개발해 실제 업무에 적용합니다.','/company.html',company));
 
 const consulting = `
 <section class="container contact-layout">
   <div class="contact-intro">
     <span class="eyebrow">FIELD CONSULTING</span>
     <h1>상담 문의</h1>
-    <p>생산계획이 자주 바뀌거나, 결정에 필요한 수치가 부서마다 다르거나, 반복 집계에 시간이 드나요? 해결하고 싶은 문제부터 알려 주세요.</p>
-    <div class="contact-note"><h2>어떻게 시작하나요?</h2><p>어떤 업무에서 문제가 생기는지 먼저 듣고, 현장 진단·프로세스 개선·소프트웨어 개발 중 필요한 방향을 함께 검토합니다. 제품 파일럿 신청과는 별개입니다.</p><a class="text-link" href="/manufacturing-case.html">제조 현장 사례 보기 ${arrow}</a></div>
+    <p>생산계획이 자주 바뀌거나, 의사결정에 필요한 수치가 부서마다 다르거나, 반복 집계에 시간이 많이 드나요? 해결하고 싶은 문제부터 알려 주세요.</p>
+    <div class="contact-note"><h2>어떻게 시작하나요?</h2><p>어떤 업무에서 문제가 생기는지 먼저 듣고, 현장 진단·프로세스 개선·소프트웨어 개발 중 필요한 방향을 함께 검토합니다. 제품을 정하지 않으셨더라도 상담하실 수 있습니다.</p><a class="text-link" href="/manufacturing-case.html">제조 현장 사례 보기 ${arrow}</a></div>
   </div>
   <div class="contact-form-wrap"><div class="form-heading"><h2>상담 문의</h2><span>* 필수 항목</span></div>
     ${contact.slice(contact.indexOf('<form '),contact.indexOf('</form>')+7)
@@ -141,7 +141,7 @@ const consulting = `
     <p class="form-notice">제품을 시험해 보고 싶으신가요? <a class="text-link" href="/contact.html">파일럿 참여 문의</a></p>
   </div>
 </section>`;
-fs.writeFileSync('consulting.html',page('현장 개선 상담','현장 상주형 경영혁신 컨설팅, 프로세스 개선, 맞춤형 소프트웨어 개발에 대해 문의하세요.','/consulting.html',consulting));
+fs.writeFileSync('consulting.html',page('현장 개선 상담','경영 컨설팅, 업무 프로세스 개선, 맞춤형 소프트웨어 개발에 대해 문의하세요.','/consulting.html',consulting));
 
 const manufacturingCase = `
 <section class="container company-hero">
@@ -166,4 +166,4 @@ fs.writeFileSync('public/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<
 
 const infoPage=(heading,description,action,label)=>`<section class="container information-page"><span class="eyebrow">INSIGHTRIX</span><h1>${heading}</h1><p>${description}</p><a class="button button-dark" href="${action}">${label} ${arrow}</a></section>`;
 fs.writeFileSync('thanks.html',page('파일럿 참여 문의 안내',developmentNotice,'',infoPage('관심을 가져주셔서<br>감사합니다.',developmentNotice,'/','홈으로 돌아가기')));
-fs.writeFileSync('404.html',page('페이지를 찾을 수 없습니다','요청한 페이지를 찾을 수 없습니다.','',infoPage('찾으시는 페이지가<br>여기에 없네요.','주소를 다시 확인하시거나 제품 소개에서 필요한 내용을 찾아보세요.','/','홈으로 돌아가기')));
+fs.writeFileSync('404.html',page('페이지를 찾을 수 없습니다','요청한 페이지를 찾을 수 없습니다.','',infoPage('페이지를<br>찾을 수 없습니다.','주소를 다시 확인하시거나 제품 소개에서 필요한 내용을 찾아보세요.','/','홈으로 돌아가기')));
